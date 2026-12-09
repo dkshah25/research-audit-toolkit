@@ -3,7 +3,7 @@ title: "Research Audit Toolkit"
 message: "If you use this software, please cite it using the metadata from this file."
 type: software
 authors:
-  - name: "Research Audit Toolkit Contributors"
+  - name: "Dharmit Shah"
 repository-code: "https://github.com/dkshah25/research-audit-toolkit"
 license: MIT
 version: "0.1.0"
