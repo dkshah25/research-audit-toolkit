@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Research Audit Toolkit"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - name: "Research Audit Toolkit Contributors"
+repository-code: "https://github.com/dkshah25/research-audit-toolkit"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-09"
+keywords:
+  - agent-skills
+  - research-integrity
+  - peer-review
+  - citation-verification
+  - figure-audit
+  - academic-research

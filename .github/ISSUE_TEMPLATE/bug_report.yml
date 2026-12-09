@@ -1,0 +1,19 @@
+name: Bug Report
+description: Report a bug in a skill, script, or documentation
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear description of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Commands, inputs, or environment details.
+    validations:
+      required: true

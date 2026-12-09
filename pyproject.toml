@@ -1,0 +1,23 @@
+[project]
+name = "research-audit-toolkit"
+version = "0.1.0"
+description = "An open-source collection of adversarial AI research auditing skills for academic manuscripts, citation verification, scientific figure integrity, and rigorous peer review."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+figure-auditor = [
+    "pymupdf>=1.24.0",
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pyyaml>=6.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

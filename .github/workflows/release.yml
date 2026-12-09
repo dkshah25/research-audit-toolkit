@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dev dependencies
+        run: python -m pip install --upgrade pip && pip install pytest pyyaml
+      - name: Validate skills
+        run: python scripts/validate_skills.py
+      - name: Check relative links
+        run: python scripts/check_links.py
+      - name: Run tests
+        run: pytest
+      - name: Build release packages
+        run: python scripts/build_packages.py
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            dist/ruthless-paper-auditor.zip \
+            dist/citation-inquisitor.zip \
+            dist/figure-auditor.zip \
+            dist/brutal-paper-reviewer.zip \
+            dist/research-audit-toolkit-skills.zip \
+            --title "Research Audit Toolkit ${{ github.ref_name }}" \
+            --generate-notes
